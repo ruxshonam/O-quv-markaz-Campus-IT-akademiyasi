@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import {
+import type {
   Student,
   Teacher,
   Course,
@@ -18,7 +18,10 @@ import {
 import { SEED_EXAM_QUESTIONS } from './examQuestions';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'campus_ai_academy_secure_jwt_secret_2026';
-const DB_FILE = path.resolve('data/academy_db.json');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DB_FILE = IS_SERVERLESS
+  ? path.join('/tmp', 'academy_db.json')
+  : path.resolve('data/academy_db.json');
 const CURRENT_SCHEMA_VERSION = 5;
 
 interface DatabaseSchema {

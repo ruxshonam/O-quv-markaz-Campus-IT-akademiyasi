@@ -14,7 +14,7 @@ Oltinko'l tumani, Andijon viloyatidagi zamonaviy IT akademiya boshqaruv va ta'li
 - **Tekin Flow AI** — brauzerda bepul ishlaydigan animatsion video studiya (gapiruvchi odam, urush sahnasi, rasm/video, mikrofon va yuklab olish)
 - **5 ta AI ustoz** — ovozli va matnli interaktiv yordamchilar
 
-## Ishga tushirish
+## Mahalliy ishga tushirish
 
 ```bash
 npm install
@@ -25,7 +25,20 @@ npm run dev
 
 Ilova `http://localhost:3000` manzilida ochiladi.
 
-## Build va Production
+## Vercel ga joylash
+
+Loyihada `vercel.json` va `api/index.ts` (Express serverless API) tayyorlangan:
+
+1. Loyihani GitHub ga yuklang.
+2. Vercel da **New Project** -> GitHub repozitoriyingizni tanlang.
+3. **Environment Variables** bo'limiga quyidagilarni qo'shing (ixtiyoriy, AI chat uchun kerak):
+   - `GEMINI_API_KEY` — Gemini API kalitingiz
+   - `JWT_SECRET` — login tokenlari uchun maxfiy kalit
+4. **Deploy** tugmasini bosing.
+
+> **Eslatma**: Vercel serverless muhitida fayl tizimi vaqtinchalik (`/tmp`) bo'lgani uchun yangi qo'shilgan o'quvchilar/natijalar server qayta ishga tushganda (cold start) tozalanishi mumkin. Doimiy saqlash uchun tashqi ma'lumotlar bazasi ulash tavsiya etiladi.
+
+## Build va Lint
 
 ```bash
 npm run build
